@@ -65,3 +65,30 @@ resource "cloudflare_zero_trust_access_group" "mdekort_users" {
     }
   }]
 }
+
+# Controls who can enroll a device in WARP / consume a Zero Trust seat.
+# Cloudflare auto-creates one "warp" app per account; import it, don't apply
+# fresh (see PR description).
+resource "cloudflare_zero_trust_access_policy" "warp_enrollment" {
+  account_id = local.account_id
+  name       = "Allow known users"
+  decision   = "allow"
+
+  include = [{
+    group = {
+      id = cloudflare_zero_trust_access_group.mdekort_users.id
+    }
+  }]
+}
+
+resource "cloudflare_zero_trust_access_application" "warp_login" {
+  account_id   = local.account_id
+  type         = "warp"
+  name         = "Warp Login App"
+  allowed_idps = [cloudflare_zero_trust_access_identity_provider.authentik_oidc.id]
+
+  policies = [{
+    id         = cloudflare_zero_trust_access_policy.warp_enrollment.id
+    precedence = 1
+  }]
+}
