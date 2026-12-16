@@ -82,9 +82,10 @@ resource "cloudflare_zero_trust_access_policy" "warp_enrollment" {
 }
 
 resource "cloudflare_zero_trust_access_application" "warp_login" {
-  account_id = local.account_id
-  type       = "warp"
-  name       = "Warp Login App"
+  account_id   = local.account_id
+  type         = "warp"
+  name         = "Warp Login App"
+  allowed_idps = [cloudflare_zero_trust_access_identity_provider.authentik_oidc.id]
 
   policies = [{
     id         = cloudflare_zero_trust_access_policy.warp_enrollment.id
