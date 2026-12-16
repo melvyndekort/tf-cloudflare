@@ -7,5 +7,5 @@ import {
 
 import {
   to = cloudflare_zero_trust_access_policy.warp_enrollment
-  id = "accounts/${local.account_id}/3ff11b86-893f-41ee-92dc-28bc5073bc19"
+  id = "${local.account_id}/3ff11b86-893f-41ee-92dc-28bc5073bc19"
 }
