@@ -66,6 +66,21 @@ resource "cloudflare_zero_trust_access_group" "mdekort_users" {
   }]
 }
 
+# Melvyn only - for admin/infra apps (Portainer, Linkding, Apprise, the
+# Hermes Agent dashboard/API) that the rest of the family must not reach,
+# unlike mdekort_users above which is deliberately domain-wide for the
+# family-email apps (WARP enrollment, SnappyMail).
+resource "cloudflare_zero_trust_access_group" "melvyn_only" {
+  account_id = local.account_id
+  name       = "melvyn only"
+
+  include = [{
+    email = {
+      email = "melvyn@mdekort.nl"
+    }
+  }]
+}
+
 # Controls who can enroll a device in WARP / consume a Zero Trust seat.
 # Cloudflare auto-creates one "warp" app per account; import it, don't apply
 # fresh (see PR description).

@@ -29,6 +29,10 @@ output "mdekort_users_group_id" {
   value = cloudflare_zero_trust_access_group.mdekort_users.id
 }
 
+output "melvyn_only_group_id" {
+  value = cloudflare_zero_trust_access_group.melvyn_only.id
+}
+
 output "api_token_minecraft" {
   value     = cloudflare_api_token.minecraft.value
   sensitive = true
