@@ -92,3 +92,55 @@ resource "cloudflare_dns_record" "mdekort_rustdesk_AAAA" {
     ignore_changes = [comment_modified_on, created_on, modified_on, proxiable, tags_modified_on]
   }
 }
+
+resource "cloudflare_dns_record" "mdekort_imap_A" {
+  zone_id = cloudflare_zone.mdekort.id
+  name    = "imap"
+  type    = "A"
+  ttl     = 300
+  proxied = false
+  content = local.home_ipv4
+
+  lifecycle {
+    ignore_changes = [comment_modified_on, created_on, modified_on, proxiable, tags_modified_on]
+  }
+}
+
+resource "cloudflare_dns_record" "mdekort_imap_AAAA" {
+  zone_id = cloudflare_zone.mdekort.id
+  name    = "imap"
+  type    = "AAAA"
+  ttl     = 300
+  proxied = false
+  content = local.compute1_ipv6
+
+  lifecycle {
+    ignore_changes = [comment_modified_on, created_on, modified_on, proxiable, tags_modified_on]
+  }
+}
+
+resource "cloudflare_dns_record" "mdekort_smtp_A" {
+  zone_id = cloudflare_zone.mdekort.id
+  name    = "smtp"
+  type    = "A"
+  ttl     = 300
+  proxied = false
+  content = local.home_ipv4
+
+  lifecycle {
+    ignore_changes = [comment_modified_on, created_on, modified_on, proxiable, tags_modified_on]
+  }
+}
+
+resource "cloudflare_dns_record" "mdekort_smtp_AAAA" {
+  zone_id = cloudflare_zone.mdekort.id
+  name    = "smtp"
+  type    = "AAAA"
+  ttl     = 300
+  proxied = false
+  content = local.compute1_ipv6
+
+  lifecycle {
+    ignore_changes = [comment_modified_on, created_on, modified_on, proxiable, tags_modified_on]
+  }
+}
