@@ -107,3 +107,35 @@ resource "cloudflare_zero_trust_access_application" "warp_login" {
     precedence = 1
   }]
 }
+
+# SnappyMail webmail (mail.mdekort.nl) — replaces Authentik's Traefik
+# forward-auth middleware for this app. Access authenticates via the same
+# Authentik OIDC IdP and passes the identity to SnappyMail's proxy-auth
+# plugin in the Cf-Access-Authenticated-User-Email header (family-email
+# plan doc §6.10). The app has no published host port and is reachable
+# only through the existing "mdekort" tunnel, so Access is the only gate.
+resource "cloudflare_zero_trust_access_policy" "snappymail_family" {
+  account_id = local.account_id
+  name       = "Allow family"
+  decision   = "allow"
+
+  include = [{
+    group = {
+      id = cloudflare_zero_trust_access_group.mdekort_users.id
+    }
+  }]
+}
+
+resource "cloudflare_zero_trust_access_application" "snappymail" {
+  account_id       = local.account_id
+  type             = "self_hosted"
+  name             = "SnappyMail"
+  domain           = "mail.mdekort.nl"
+  session_duration = "24h"
+  allowed_idps     = [cloudflare_zero_trust_access_identity_provider.authentik_oidc.id]
+
+  policies = [{
+    id         = cloudflare_zero_trust_access_policy.snappymail_family.id
+    precedence = 1
+  }]
+}
