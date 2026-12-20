@@ -8,10 +8,6 @@ data "terraform_remote_state" "tf_email" {
   }
 }
 
-# SES verification + DKIM for the test subdomain only (tf-email #1). Scoped
-# entirely to "test.mdekort.nl" -- does not touch the production mdekort.nl
-# identity, SPF, DMARC or any other existing record in dns_mdekort_nl.tf.
-# See architecture doc §12 step 2.
 resource "cloudflare_dns_record" "mdekort_ses_test_verification" {
   zone_id = cloudflare_zone.mdekort.id
   name    = "_amazonses.test"
