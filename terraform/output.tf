@@ -160,6 +160,26 @@ output "tunnel_cname" {
   value       = "${cloudflare_zero_trust_tunnel_cloudflared.main.id}.cfargotunnel.com"
 }
 
+output "mail_tunnel_token" {
+  description = "Credentials for the dedicated mail tunnel (same shape as tunnel_token)"
+  value = {
+    AccountTag   = local.account_id
+    TunnelSecret = random_id.mail_tunnel_secret.b64_std
+    TunnelID     = cloudflare_zero_trust_tunnel_cloudflared.mail.id
+  }
+  sensitive = true
+}
+
+output "mail_tunnel_id" {
+  description = "Cloudflare tunnel id of the dedicated mail tunnel"
+  value       = cloudflare_zero_trust_tunnel_cloudflared.mail.id
+}
+
+output "mail_tunnel_cname" {
+  description = "CNAME target of the dedicated mail tunnel"
+  value       = "${cloudflare_zero_trust_tunnel_cloudflared.mail.id}.cfargotunnel.com"
+}
+
 output "virtual_network_id" {
   description = "Virtual network ID for WARP routing"
   value       = cloudflare_zero_trust_tunnel_cloudflared_virtual_network.home_network.id

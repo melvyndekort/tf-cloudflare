@@ -8,6 +8,19 @@ resource "cloudflare_zero_trust_tunnel_cloudflared" "main" {
   tunnel_secret = random_id.tunnel_secret.b64_std
 }
 
+# Dedicated tunnel for webmail (mail.mdekort.nl). Its connector runs only on
+# compute-1, next to SnappyMail, so it never load-balances onto a host that
+# cannot reach the origin (the main tunnel has connectors on pihole-1 too).
+resource "random_id" "mail_tunnel_secret" {
+  byte_length = 32
+}
+
+resource "cloudflare_zero_trust_tunnel_cloudflared" "mail" {
+  account_id    = local.account_id
+  name          = "mdekort-mail"
+  tunnel_secret = random_id.mail_tunnel_secret.b64_std
+}
+
 resource "cloudflare_zero_trust_tunnel_cloudflared_virtual_network" "home_network" {
   account_id         = local.account_id
   name               = "home-network"

@@ -1,4 +1,4 @@
-.PHONY := clean_secrets decrypt encrypt tunnel-token
+.PHONY := clean_secrets decrypt encrypt tunnel-token mail-tunnel-token
 
 ifndef AWS_SESSION_TOKEN
   $(error Not logged in, please run 'assume')
@@ -25,6 +25,9 @@ encrypt:
 
 tunnel-token:
 	@terraform -chdir=terraform output -json tunnel_token
+
+mail-tunnel-token:
+	@terraform -chdir=terraform output -json mail_tunnel_token
 
 fmt:
 	@terraform -chdir=terraform fmt
