@@ -97,10 +97,11 @@ resource "cloudflare_zero_trust_access_policy" "warp_enrollment" {
 }
 
 resource "cloudflare_zero_trust_access_application" "warp_login" {
-  account_id   = local.account_id
-  type         = "warp"
-  name         = "Warp Login App"
-  allowed_idps = [cloudflare_zero_trust_access_identity_provider.authentik_oidc.id]
+  account_id                = local.account_id
+  type                      = "warp"
+  name                      = "Warp Login App"
+  allowed_idps              = [cloudflare_zero_trust_access_identity_provider.authentik_oidc.id]
+  auto_redirect_to_identity = true
 
   policies = [{
     id         = cloudflare_zero_trust_access_policy.warp_enrollment.id
@@ -127,12 +128,13 @@ resource "cloudflare_zero_trust_access_policy" "snappymail_family" {
 }
 
 resource "cloudflare_zero_trust_access_application" "snappymail" {
-  account_id       = local.account_id
-  type             = "self_hosted"
-  name             = "SnappyMail"
-  domain           = "mail.mdekort.nl"
-  session_duration = "24h"
-  allowed_idps     = [cloudflare_zero_trust_access_identity_provider.authentik_oidc.id]
+  account_id                = local.account_id
+  type                      = "self_hosted"
+  name                      = "SnappyMail"
+  domain                    = "mail.mdekort.nl"
+  session_duration          = "24h"
+  allowed_idps              = [cloudflare_zero_trust_access_identity_provider.authentik_oidc.id]
+  auto_redirect_to_identity = true
 
   policies = [{
     id         = cloudflare_zero_trust_access_policy.snappymail_family.id
