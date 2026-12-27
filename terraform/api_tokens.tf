@@ -371,13 +371,22 @@ resource "cloudflare_api_token" "tf_email" {
   name   = "tf-email"
   status = "active"
 
-  policies = [{
-    effect = "allow"
-    permission_groups = [{
-      id = local.permission_groups["DNS Write"]
-    }]
-    resources = jsonencode(merge(local.mdekort_nl_resources, local.melvyn_dev_resources, local.dekort_dev_resources))
-  }]
+  policies = [
+    {
+      effect = "allow"
+      permission_groups = [{
+        id = local.permission_groups["DNS Write"]
+      }]
+      resources = jsonencode(merge(local.mdekort_nl_resources, local.melvyn_dev_resources, local.dekort_dev_resources))
+    },
+    {
+      effect = "allow"
+      permission_groups = [{
+        id = local.permission_groups["Pages Write"]
+      }]
+      resources = jsonencode(local.account_resources)
+    },
+  ]
 }
 
 # Read-only counterpart to hermes_agent, for the lookups the agent does at
