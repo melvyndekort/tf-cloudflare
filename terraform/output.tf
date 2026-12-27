@@ -103,6 +103,11 @@ output "api_token_pihole_1" {
   sensitive = true
 }
 
+output "api_token_tf_email" {
+  value     = cloudflare_api_token.tf_email.value
+  sensitive = true
+}
+
 output "api_token_hermes_agent" {
   value     = cloudflare_api_token.hermes_agent.value
   sensitive = true

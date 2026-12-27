@@ -366,6 +366,20 @@ resource "cloudflare_api_token" "hermes_agent" {
     },
   ]
 }
+
+resource "cloudflare_api_token" "tf_email" {
+  name   = "tf-email"
+  status = "active"
+
+  policies = [{
+    effect = "allow"
+    permission_groups = [{
+      id = local.permission_groups["DNS Write"]
+    }]
+    resources = jsonencode(merge(local.mdekort_nl_resources, local.melvyn_dev_resources, local.dekort_dev_resources))
+  }]
+}
+
 # Read-only counterpart to hermes_agent, for the lookups the agent does at
 # runtime (DNS records, Access apps and policies, tunnels, Pages). It exists so
 # the agent does not need the write-capable pipeline credential above, or a
