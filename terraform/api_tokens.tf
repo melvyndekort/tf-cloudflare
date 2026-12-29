@@ -386,6 +386,23 @@ resource "cloudflare_api_token" "tf_email" {
       }]
       resources = jsonencode(local.account_resources)
     },
+    # mdekort.nl's inbound still runs through Cloudflare Email Routing, which
+    # tf-email manages: rules and catch-all on the zone, destination addresses
+    # on the account. Scope-specific lookups for the reason given above.
+    {
+      effect = "allow"
+      permission_groups = [{
+        id = local.zone_permission_groups["Email Routing Rules Write"][0]
+      }]
+      resources = jsonencode(local.mdekort_nl_resources)
+    },
+    {
+      effect = "allow"
+      permission_groups = [{
+        id = local.account_permission_groups["Email Routing Addresses Write"][0]
+      }]
+      resources = jsonencode(local.account_resources)
+    },
   ]
 }
 
