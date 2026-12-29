@@ -194,3 +194,13 @@ output "warp_enrolled_posture_rule_id" {
   description = "Device posture rule id for 'device is WARP-enrolled', for use in consumer repos' Access policies"
   value       = cloudflare_zero_trust_device_posture_rule.warp_enrolled.id
 }
+
+output "home_ipv4" {
+  description = "Public IPv4 address of the home network"
+  value       = local.home_ipv4
+}
+
+output "compute1_ipv6" {
+  description = "Public IPv6 address of compute-1"
+  value       = local.compute1_ipv6
+}
