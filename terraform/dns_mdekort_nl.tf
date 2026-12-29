@@ -69,30 +69,6 @@ resource "cloudflare_dns_record" "mdekort_ssh" {
   }
 }
 
-resource "cloudflare_dns_record" "mdekort_rustdesk_A" {
-  zone_id = cloudflare_zone.mdekort.id
-  name    = "rustdesk"
-  type    = "A"
-  ttl     = 300
-  content = local.home_ipv4
-
-  lifecycle {
-    ignore_changes = [comment_modified_on, created_on, modified_on, proxiable, tags_modified_on]
-  }
-}
-
-resource "cloudflare_dns_record" "mdekort_rustdesk_AAAA" {
-  zone_id = cloudflare_zone.mdekort.id
-  name    = "rustdesk"
-  type    = "AAAA"
-  ttl     = 300
-  content = local.compute1_ipv6
-
-  lifecycle {
-    ignore_changes = [comment_modified_on, created_on, modified_on, proxiable, tags_modified_on]
-  }
-}
-
 removed {
   from = cloudflare_dns_record.mdekort_imap_A
 
